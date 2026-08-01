@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/
+
+# FFmpeg
+hyoseon/ffmpeg/
+
+# 영상 클립
+hyoseon/clips/
+
+# 랜드마크 결과
+hyoseon/landmark/
+
+# Unity 생성 파일
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+
+# Unity 캐시
+*.csproj
+*.sln
