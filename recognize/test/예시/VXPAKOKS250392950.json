@@ -1,0 +1,200 @@
+{
+  "id": "VXPAKOKS250392950",
+  "opertor": "label2",
+  "krlgg_sntenc": {
+    "koreanText": "박물관 입장권 3세 미만 유아는 무료인가요?",
+    "category": "수어 > 무작위 구성",
+    "realm": "일상생활",
+    "thema": "박물관",
+    "detailThema": "박물관"
+  },
+  "sign_script": {
+    "sign_gestures_strong": [
+      {
+        "start": 1.334,
+        "end": 1.72,
+        "gloss_id": "박물관1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 2.049,
+        "end": 2.344,
+        "gloss_id": "표1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 2.642,
+        "end": 2.786,
+        "gloss_id": "아이1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 3.035,
+        "end": 3.293,
+        "gloss_id": "나이:3살",
+        "express": "d",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 3.544,
+        "end": 3.716,
+        "gloss_id": "후배1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 3.945,
+        "end": 4.413,
+        "gloss_id": "공짜2",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      }
+    ],
+    "sentence_loc": [
+      {
+        "start": 1.334,
+        "end": 1.72,
+        "loc": "0",
+        "word": "박물관"
+      },
+      {
+        "start": 2.049,
+        "end": 2.344,
+        "loc": "1",
+        "word": "입장권"
+      },
+      {
+        "start": 2.642,
+        "end": 2.786,
+        "loc": "4",
+        "word": "유아는"
+      },
+      {
+        "start": 3.035,
+        "end": 3.293,
+        "loc": "2",
+        "word": "3세"
+      },
+      {
+        "start": 3.544,
+        "end": 3.716,
+        "loc": "3",
+        "word": "미만"
+      },
+      {
+        "start": 3.945,
+        "end": 4.413,
+        "loc": "5",
+        "word": "무료인가요?"
+      }
+    ],
+    "sign_gestures_weak": [
+      {
+        "start": 1.334,
+        "end": 1.72,
+        "gloss_id": "박물관1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 2.049,
+        "end": 2.344,
+        "gloss_id": "표1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      },
+      {
+        "start": 2.642,
+        "end": 3.716,
+        "gloss_id": "아이1",
+        "express": "s",
+        "direction": {
+          "source": "",
+          "target": ""
+        }
+      }
+    ]
+  },
+  "nms_script": {
+    "Mmo": null,
+    "Hno": [
+      {
+        "descriptor": "",
+        "start": 2.049,
+        "end": 2.344
+      },
+      {
+        "descriptor": "",
+        "start": 3.544,
+        "end": 3.716
+      },
+      {
+        "descriptor": "",
+        "start": 3.945,
+        "end": 4.413
+      }
+    ],
+    "Mo1": null,
+    "Hs": null,
+    "EBf": null,
+    "Mctr": null,
+    "Ci": null,
+    "Ebu": [
+      {
+        "descriptor": "",
+        "start": 1.334,
+        "end": 4.413
+      }
+    ]
+  },
+  "vido_file_nm": "VXPAKOKS250392950",
+  "potogrf": {
+    "createdTime": "2025-08-05 09:21:44",
+    "sentence_ID": "VXPAKOKS250392950",
+    "photographer": "E",
+    "location": "e",
+    "devide": "Sony A6400",
+    "iris": 4.0,
+    "gain": "ISO 400",
+    "whiteBalance": 6000,
+    "shutterSpeed": "1/125",
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "format": "MP4",
+    "codec": "XAVC S HD",
+    "sl_speaker_id": "JC",
+    "sl_speaker_age": 35,
+    "sl_speaker_sex": "male",
+    "sl_speaker_legion": "Seoul",
+    "sl_speaker_hand": "right_handed"
+  },
+  "license": "국립국어원"
+}
