@@ -2,7 +2,12 @@ mediapipe
 numpy
 opencv-python
 pillow
-torch
-transformers
 jiwer
-accelerate
+
+# HPC VM의 NVIDIA 드라이버가 455.23(CUDA 11.1)까지만 지원 -- PyTorch가 그 이후로
+# CUDA 10.2 태그 wheel을 배포한 마지막 버전이 1.12.1이라 여기 고정한다. 드라이버가
+# 업그레이드되면 이 핀도 같이 풀 것.
+--find-links https://download.pytorch.org/whl/torch_stable.html
+torch==1.12.1+cu102
+transformers==4.30.2
+accelerate==0.21.0
