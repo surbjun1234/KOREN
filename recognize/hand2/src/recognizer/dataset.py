@@ -111,7 +111,7 @@ def compute_feature_stats(samples: list[RecognizerSample]) -> tuple[np.ndarray, 
     total_n = 0
     for s in samples:
         with np.load(s.npz_path) as npz:
-            feats = npz["features"].astype(np.float64)
+            feats = np.nan_to_num(npz["features"].astype(np.float64), nan=0.0)
         if total_sum is None:
             total_sum = np.zeros(feats.shape[1], dtype=np.float64)
             total_sq = np.zeros(feats.shape[1], dtype=np.float64)
@@ -143,6 +143,10 @@ class RecognizerDataset(Dataset):
         sample = self.samples[idx]
         with np.load(sample.npz_path) as npz:
             features = npz["features"].astype(np.float32)
+        # normalize.py는 임계치(MAX_GAP_FRAMES) 넘는 결측 구간을 보간하지 않고 NaN으로 남긴다
+        # (계획서 2.1-2) -- 학습 입력에선 0으로 취급한다. z-score 통계에도 동일하게 적용해야
+        # 채널 평균이 NaN으로 오염되지 않는다(compute_feature_stats에서도 nan_to_num).
+        features = np.nan_to_num(features, nan=0.0)
         if self.mean is not None:
             features = (features - self.mean) / self.std
         return {
