@@ -3,12 +3,24 @@
 __pycache__/
 *.pyc
 recognize/hand2/checkpoints/
+recognize/hand2/data/corpus_2025/
 recognize/hand2/data/landmarks/
 recognize/hand2/data/_staging/
 .cache/
 
 # 비밀키
 .env
+
+# 에이전트 설정 로컬 복사본 (진짜는 recognize/hand2/에 있음, git 추적은 거기 것만)
+# hand2 루트에서 세션 열어도 자동로드되게 두는 용도. /로 앵커링 -- recognize/hand2/ 안의
+# 같은 이름 폴더는 안 건드림
+/.clinerules/
+/.cursor/
+/.github/
+/.opencode/
+/.windsurf/
+/AGENTS.md
+/CLAUDE.md
 
 # 퍼블릭 리포(surbjun1234/KOREN)라 재배포 제약 있는 자료 제외
 # - 자료/HPC 자료: TTA 문서, 표지에 "승인 없이 배포·복제 금지" 명시
