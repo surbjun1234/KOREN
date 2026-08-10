@@ -1,3 +1,4 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
@@ -12,3 +13,28 @@ data/_staging/
 # - 예시/: 국립국어원 라이선스 말뭉치 원본(영상+어노테이션). VM엔 WinSCP로 별도 전달할 것
 자료/
 예시/
+
+# VSCode
+.vscode/
+
+# FFmpeg
+hyoseon/ffmpeg/
+
+# 영상 클립
+hyoseon/clips/
+
+# 랜드마크 결과
+hyoseon/landmark/
+
+# Unity 생성 파일
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+
+# Unity 캐시
+*.csproj
+*.sln
