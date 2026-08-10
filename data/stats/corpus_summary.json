@@ -1,0 +1,69 @@
+{
+  "data_dir": "예시",
+  "files_found": 3,
+  "sentences_valid": 3,
+  "sentences_excluded_by_filter": 0,
+  "gloss_vocab_size": 10,
+  "gloss_freq_long_tail_le2": 8,
+  "gloss_freq_long_tail_ratio": 0.8,
+  "gloss_top20": [
+    [
+      "박물관1",
+      3
+    ],
+    [
+      "표1",
+      3
+    ],
+    [
+      "아이1",
+      2
+    ],
+    [
+      "공짜2",
+      2
+    ],
+    [
+      "나이:3살",
+      1
+    ],
+    [
+      "후배1",
+      1
+    ],
+    [
+      "학교1",
+      1
+    ],
+    [
+      "아직1",
+      1
+    ],
+    [
+      "가족2",
+      1
+    ],
+    [
+      "바꾸다2",
+      1
+    ]
+  ],
+  "speaker_distinct_count": 1,
+  "speaker_ids": [
+    "JC"
+  ],
+  "express_ratio": {
+    "s": 0.9375,
+    "d": 0.0625
+  },
+  "nms_sentence_occurrence_ratio": {
+    "Mmo": 0.0,
+    "Hno": 1.0,
+    "Mo1": 0.0,
+    "Hs": 0.0,
+    "EBf": 0.6667,
+    "Mctr": 0.0,
+    "Ci": 0.0,
+    "Ebu": 1.0
+  }
+}
