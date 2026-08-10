@@ -12,7 +12,7 @@ from src.preprocess.features import build_frame_features
 from src.preprocess.landmarks import extract_video
 from src.preprocess.normalize import normalize_sequence
 
-VIDEO = Path(__file__).resolve().parents[1] / "예시" / "VXPAKOKS250392950.mp4"
+VIDEO = Path(__file__).resolve().parents[3] / "예시" / "VXPAKOKS250392950.mp4"
 
 
 def main() -> None:

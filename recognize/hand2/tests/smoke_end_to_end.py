@@ -22,8 +22,9 @@ from src.recognizer.decode import beam_search_decode
 from src.recognizer.model import SignCTCRecognizer
 from src.translator.dataset import build_pairs, gloss_to_korean_input
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "예시"
+ROOT = Path(__file__).resolve().parents[1]  # recognize/hand2/
+REPO_ROOT = Path(__file__).resolve().parents[3]  # 예시/는 recognize/hand2/ 밖, repo 진짜 루트
+DATA_DIR = REPO_ROOT / "예시"
 VIDEO = DATA_DIR / "VXPAKOKS250392950.mp4"
 GLOSS2KOR_CKPT = ROOT / "checkpoints" / "gloss2kor_smoke"
 

@@ -12,7 +12,7 @@ import numpy as np
 from src.preprocess.landmarks import extract_video
 from src.preprocess.normalize import normalize_sequence
 
-VIDEO = Path(__file__).resolve().parents[1] / "예시" / "VXPAKOKS250392950.mp4"
+VIDEO = Path(__file__).resolve().parents[3] / "예시" / "VXPAKOKS250392950.mp4"  # 예시/는 repo 루트, recognize/hand2/ 밖
 
 
 def main() -> None:

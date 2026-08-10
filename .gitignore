@@ -2,9 +2,9 @@
 .venv/
 __pycache__/
 *.pyc
-checkpoints/
-data/landmarks/
-data/_staging/
+recognize/hand2/checkpoints/
+recognize/hand2/data/landmarks/
+recognize/hand2/data/_staging/
 .cache/
 
 # 비밀키

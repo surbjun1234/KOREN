@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.contracts.avatar_contract import build_payload
 from src.translator.dataset import build_pairs, gloss_to_korean_input, korean_to_gloss_target
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "예시"
+DATA_DIR = Path(__file__).resolve().parents[3] / "예시"
 
 
 def test_build_pairs_from_examples():
