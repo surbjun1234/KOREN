@@ -4,10 +4,9 @@ opencv-python
 pillow
 jiwer
 
-# HPC VM의 NVIDIA 드라이버가 455.23(CUDA 11.1)까지만 지원 -- PyTorch가 그 이후로
-# CUDA 10.2 태그 wheel을 배포한 마지막 버전이 1.12.1이라 여기 고정한다. 드라이버가
-# 업그레이드되면 이 핀도 같이 풀 것.
---find-links https://download.pytorch.org/whl/torch_stable.html
-torch==1.12.1+cu102
-transformers==4.30.2
-accelerate==0.21.0
+# VM을 Ubuntu 22.04로 재생성, 드라이버 550.90(CUDA 12.4)로 교체됨 -- 최신판으로 복귀.
+# 드라이버가 지원하는 최대가 12.4라 torch 최신 기본값(cu130 태그)은 여전히 안 맞는다.
+--index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+transformers
+accelerate
