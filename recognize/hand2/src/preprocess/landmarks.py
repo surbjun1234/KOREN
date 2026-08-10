@@ -244,19 +244,33 @@ def _rotation_matrix_to_euler(rot: np.ndarray) -> np.ndarray:
     return np.array([yaw, pitch, roll], dtype=np.float32)
 
 
-def extract_video(video_path: Path, fps: float | None = None) -> list[FrameLandmarks]:
-    """영상 파일 하나를 처음부터 끝까지 처리해 프레임별 결과 리스트를 반환한다."""
+def extract_video(
+    video_path: Path, fps: float | None = None, landmarker: "TasksLandmarker | None" = None
+) -> list[FrameLandmarks]:
+    """영상 파일 하나를 처음부터 끝까지 처리해 프레임별 결과 리스트를 반환한다.
+
+    landmarker를 안 넘기면(기존 동작) 이 호출 안에서 만들고 닫는다. 대량 배치 처리
+    (Phase 0.5)에서는 영상마다 3개 모델을 다시 로드하는 비용이 지배적이라 -- 실측
+    영상당 수십 초 중 대부분이 모델/GPU 컨텍스트 초기화였다 -- 호출측이 landmarker를
+    만들어 재사용하면 그 비용이 프로세스당 1회로 줄어든다. frame_idx가 landmarker에
+    누적되므로 여러 영상에 걸쳐 타임스탬프가 계속 증가만 하는데, MediaPipe VIDEO 모드는
+    단조증가만 요구하므로 문제없다."""
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
         raise IOError(f"영상을 열 수 없음: {video_path}")
     src_fps = fps or cap.get(cv2.CAP_PROP_FPS) or 30.0
 
     results: list[FrameLandmarks] = []
-    with TasksLandmarker(fps=src_fps) as landmarker:
+    owns_landmarker = landmarker is None
+    lm = landmarker or TasksLandmarker(fps=src_fps)
+    try:
         while True:
             ok, frame = cap.read()
             if not ok:
                 break
-            results.append(landmarker.process_frame(frame))
-    cap.release()
+            results.append(lm.process_frame(frame))
+    finally:
+        cap.release()
+        if owns_landmarker:
+            lm.close()
     return results

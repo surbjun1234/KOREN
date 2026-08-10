@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 from src.preprocess.features import build_frame_features
-from src.preprocess.landmarks import extract_video
+from src.preprocess.landmarks import TasksLandmarker, extract_video
 from src.preprocess.normalize import normalize_sequence
 from src.preprocess.phase0_stats import load_sentence
 
@@ -96,13 +96,15 @@ class ExtractResult:
     reason: str = ""
 
 
-def _extract_one_view(video_path: Path, landmarks_dir: Path, key: str, dominant_hand: str) -> ExtractResult:
+def _extract_one_view(
+    video_path: Path, landmarks_dir: Path, key: str, dominant_hand: str, landmarker: TasksLandmarker
+) -> ExtractResult:
     out_path = landmarks_dir / f"{key}.npz"
     if out_path.exists():
         video_path.unlink(missing_ok=True)  # 이미 처리됨 -- 원본만 정리(재시작 대비)
         return ExtractResult(key, ok=True, reason="이미 캐시됨, 원본만 정리")
 
-    frames = extract_video(video_path)
+    frames = extract_video(video_path, landmarker=landmarker)
     seq = normalize_sequence(frames, dominant_hand=dominant_hand)
     features, layout = build_frame_features(seq)
 
@@ -117,7 +119,7 @@ def _extract_one_view(video_path: Path, landmarks_dir: Path, key: str, dominant_
     return ExtractResult(key, ok=True)
 
 
-def process_and_delete(json_path: Path, landmarks_dir: Path) -> list[ExtractResult]:
+def process_and_delete(json_path: Path, landmarks_dir: Path, landmarker: TasksLandmarker) -> list[ExtractResult]:
     """JSON 하나(문장 1개) 처리: 중앙/L/R 각 영상마다 랜드마크 추출 -> npz 캐싱 -> 원본 삭제.
 
     L/R은 별도 샘플로 취급한다(계획서 2.0/Q11: L/R 멀티뷰를 증강으로 활용).
@@ -140,20 +142,25 @@ def process_and_delete(json_path: Path, landmarks_dir: Path) -> list[ExtractResu
                 results.append(ExtractResult(key, ok=False, reason="중앙 영상 없음"))
             continue
         try:
-            results.append(_extract_one_view(video_path, landmarks_dir, key, dominant))
+            results.append(_extract_one_view(video_path, landmarks_dir, key, dominant, landmarker))
         except Exception as exc:  # noqa: BLE001 -- 배치 작업 중 한 파일 실패로 전체가 죽으면 안 됨
             results.append(ExtractResult(key, ok=False, reason=f"추출 실패: {exc}"))
     return results
 
 
 def run(batch_json_paths: list[Path], landmarks_dir: Path, manifest_path: Path) -> None:
-    """묶음 하나(JSON 경로 목록)를 우선순위대로 처리하고 진행 상황을 manifest에 기록."""
+    """묶음 하나(JSON 경로 목록)를 우선순위대로 처리하고 진행 상황을 manifest에 기록.
+
+    TasksLandmarker(모델 3종 로드)를 프로세스당 한 번만 만들어 전체 배치에 재사용한다
+    -- 영상마다 새로 만들면 모델/GPU 컨텍스트 초기화가 지배적 비용이 된다(실측 영상당
+    수십 초 중 대부분).
+    """
     ranked = sorted(batch_json_paths, key=priority_score)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with manifest_path.open("a", encoding="utf-8") as mf:
+    with manifest_path.open("a", encoding="utf-8") as mf, TasksLandmarker(fps=30.0) as landmarker:
         for json_path in ranked:
-            for result in process_and_delete(json_path, landmarks_dir):
+            for result in process_and_delete(json_path, landmarks_dir, landmarker):
                 mf.write(json.dumps({"key": result.key, "ok": result.ok, "reason": result.reason}, ensure_ascii=False) + "\n")
                 mf.flush()
                 print(f"[{'OK' if result.ok else 'SKIP'}] {result.key} {result.reason}")
