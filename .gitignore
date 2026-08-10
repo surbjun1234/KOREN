@@ -7,6 +7,9 @@ data/landmarks/
 data/_staging/
 .cache/
 
+# 비밀키
+.env
+
 # 퍼블릭 리포(surbjun1234/KOREN)라 재배포 제약 있는 자료 제외
 # - 자료/HPC 자료: TTA 문서, 표지에 "승인 없이 배포·복제 금지" 명시
 # - 자료/데이터셋, 자료/논문: 국립국어원·학술지 저작물
