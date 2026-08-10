@@ -12,6 +12,12 @@ import math
 import torch
 import torch.nn as nn
 
+# cuDNN 9.2(현재 VM)가 V100(sm70)에서 ConvFrontend의 Conv1d 설정으로 핸들 초기화에
+# 실패한다(CUDNN_STATUS_NOT_INITIALIZED, 직접 재현 확인됨) -- cuDNN 끄면 정상 동작.
+# 이 모델의 Conv1d는 프론트엔드 2개 층뿐이고 나머지(Transformer)는 cuDNN을 안 쓰므로
+# 속도 영향은 미미하다.
+torch.backends.cudnn.enabled = False
+
 
 def conv1d_out_len(in_len: torch.Tensor, kernel: int, stride: int, padding: int) -> torch.Tensor:
     """Conv1d 출력 길이 공식. 배치의 각 샘플 길이(패딩 제외 실길이)에 적용."""
