@@ -3,10 +3,10 @@
 데이터 975GB > VM 디스크 300GB라 "전량 다운로드 후 추출"이 불가능하다. 대신
 "묶음(batch) 단위로 받기 -> 추출 -> 원본 영상 삭제 -> 다음 묶음"을 반복한다.
 
-API 다운로드 방식이 아직 확정 안 됐다(D-8/D-10 미해결, 승인 대기 중):
-  - 도메인별 선택 다운로드가 되면: download_batch()가 그 도메인 파일들만 받아온다
-  - 안 되면: 전체를 한 번에 받은 뒤, 여기서 realm/thema로 걸러 처리 순서만 우선순위를 준다
-어느 쪽이든 이 스크립트의 처리 루프(추출->캐싱->삭제)는 동일하게 재사용된다.
+D-8/D-10 해소됨: 배급 방식은 세분화 API가 아니라 GUI(Horizon)+INNORIX Agent로 도메인
+단위 zip을 통째로 받는 방식으로 확정. download_batch()는 더 이상 안 쓴다(참고용으로만
+남김) -- 실사용은 --local-dir로 이미 받아 압축 해제된 폴더를 직접 처리한다. 처리 루프
+(추출->캐싱->삭제)는 그대로 재사용된다.
 
 L/R/중앙 3각도(2.0/Q11 결정: "L/R 멀티뷰를 별도 샘플로 사용")를 각각 독립 캐시로 저장한다.
 
@@ -53,6 +53,13 @@ def download_batch(criteria: dict, dest_dir: Path) -> list[Path]:
     raise DownloadNotConfigured(
         "API 키 미발급(승인 대기중, 계획서 D-9). 테스트는 --mock-dir로 로컬 예시 데이터를 사용할 것."
     )
+
+
+def local_json_paths(source_dir: Path) -> list[Path]:
+    """실제 배급 방식(D-7b 재확인): API 스트리밍이 아니라 수동 GUI+INNORIX Agent로
+    도메인 단위 zip을 통째로 받아 압축 해제하는 방식으로 확정됐다. 이미 로컬에 있는
+    JSON+영상을 그대로 처리 대상으로 삼는다 -- staging 복사(다운로드 흉내) 불필요."""
+    return sorted(source_dir.rglob("*.json"))
 
 
 def mock_download_batch(source_dir: Path, dest_dir: Path) -> list[Path]:
@@ -154,13 +161,16 @@ def run(batch_json_paths: list[Path], landmarks_dir: Path, manifest_path: Path) 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mock-dir", type=Path, help="테스트용: API 대신 이 로컬 폴더를 묶음 소스로 사용")
+    ap.add_argument("--mock-dir", type=Path, help="테스트용: API 대신 이 로컬 폴더를 묶음 소스로 사용(staging 복사)")
+    ap.add_argument("--local-dir", type=Path, help="실사용: 이미 수동 다운로드+압축해제된 폴더(예: data/corpus_2025)를 재귀 처리. 복사 없이 그 자리에서 추출 후 원본 삭제")
     ap.add_argument("--landmarks-dir", type=Path, default=Path("data/landmarks"))
     ap.add_argument("--manifest", type=Path, default=Path("data/landmarks/_manifest.jsonl"))
     ap.add_argument("--staging-dir", type=Path, default=Path("data/_staging"))
     args = ap.parse_args()
 
-    if args.mock_dir:
+    if args.local_dir:
+        json_paths = local_json_paths(args.local_dir)
+    elif args.mock_dir:
         json_paths = mock_download_batch(args.mock_dir, args.staging_dir)
     else:
         json_paths = download_batch(criteria={}, dest_dir=args.staging_dir)
