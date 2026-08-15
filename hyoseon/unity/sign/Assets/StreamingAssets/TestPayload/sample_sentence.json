@@ -1,0 +1,10 @@
+{
+  "source_text": "저 사람 병원 가요",
+  "sentence_type": "statement",
+  "gloss_sequence": [
+    { "order": 0, "gloss_id": "사람", "express": "s", "dominant": true },
+    { "order": 1, "gloss_id": "병원", "express": "s", "dominant": true },
+    { "order": 2, "gloss_id": "가다", "express": "s", "dominant": true }
+  ],
+  "nms": []
+}

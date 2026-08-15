@@ -1,0 +1,10 @@
+{
+  "source_text": "여기 지하철 도착",
+  "sentence_type": "statement",
+  "gloss_sequence": [
+    { "order": 0, "gloss_id": "여기", "express": "s", "dominant": true },
+    { "order": 1, "gloss_id": "지하철", "express": "s", "dominant": true },
+    { "order": 2, "gloss_id": "도착", "express": "s", "dominant": true }
+  ],
+  "nms": []
+}

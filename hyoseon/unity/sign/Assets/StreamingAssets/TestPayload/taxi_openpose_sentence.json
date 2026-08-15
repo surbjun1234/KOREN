@@ -1,0 +1,10 @@
+{
+  "source_text": "택시 기본 오천원",
+  "sentence_type": "statement",
+  "gloss_sequence": [
+    { "order": 0, "gloss_id": "택시", "express": "s", "dominant": true },
+    { "order": 1, "gloss_id": "기본", "express": "s", "dominant": true },
+    { "order": 2, "gloss_id": "오천원", "express": "s", "dominant": true }
+  ],
+  "nms": []
+}
